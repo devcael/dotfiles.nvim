@@ -68,10 +68,10 @@ return {
       vim.keymap.set('n', '<leader>gs', builtin.git_status, { desc = 'Git Status' })
 
       vim.keymap.set("n", "<leader>ut", function()
-          require("telescope.builtin").colorscheme({
-            enable_preview = true,
-          })
-        end, { desc = "Selecionar tema" })
+        require("telescope.builtin").colorscheme({
+          enable_preview = true,
+        })
+      end, { desc = "Selecionar tema" })
 
       require('telescope').setup {
         defaults = {
