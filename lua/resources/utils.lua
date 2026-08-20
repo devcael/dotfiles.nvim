@@ -16,7 +16,7 @@ if has_treesitter then
   function find_node_by_type(expr, type_name)
     while expr do
       if expr:type() == type_name then
-          break
+        break
       end
       expr = expr:parent()
     end
@@ -26,7 +26,7 @@ if has_treesitter then
   function find_child_by_type(expr, type_name)
     local id = 0
     local expr_child = expr:child(id)
-    while expr_child do 
+    while expr_child do
       if expr_child:type() == type_name then
         break
       end
@@ -56,7 +56,7 @@ if has_treesitter then
 
     local class_declaration = find_node_by_type(current_node, 'class_declaration')
     if not class_declaration then return nil end
-    
+
     local child = find_child_by_type(class_declaration, 'identifier')
     if not child then return nil end
     return vim.treesitter.query.get_node_text(child, 0)
@@ -129,9 +129,9 @@ end
 
 -- Novas funções para gerenciamento de .env
 function M.load_env_files()
-  local env_files = {".env", ".env.local", ".env.development", ".env.production"}
+  local env_files = { ".env", ".env.local", ".env.development", ".env.production" }
   local combined_vars = {}
-  
+
   for _, file in ipairs(env_files) do
     if vim.loop.fs_stat(file) then
       local vars = M.load_env_vars(file)
@@ -141,25 +141,25 @@ function M.load_env_files()
       vim.notify("Carregado: " .. file, vim.log.levels.INFO)
     end
   end
-  
+
   return combined_vars
 end
 
 function M.get_spring_profiles()
-  local profiles = {"dev", "test", "prod", "local"}
+  local profiles = { "dev", "test", "prod", "local" }
   local env_vars = M.load_env_files()
-  
+
   -- Adicionar perfil do .env se existir
   if env_vars.SPRING_PROFILES_ACTIVE then
     table.insert(profiles, 1, env_vars.SPRING_PROFILES_ACTIVE)
   end
-  
+
   return profiles
 end
 
 function M.select_spring_profile()
   local profiles = M.get_spring_profiles()
-  
+
   vim.ui.select(profiles, {
     prompt = "Selecione o perfil Spring:",
   }, function(choice)
@@ -168,7 +168,7 @@ function M.select_spring_profile()
       vim.notify("Perfil selecionado: " .. choice)
     end
   end)
-  
+
   return cache_vars.selected_profile or "dev"
 end
 
@@ -176,10 +176,10 @@ function M.find_main_class()
   -- Procura pela classe principal do Spring Boot
   local main_class_patterns = {
     ".*Application%.java$",
-    ".*App%.java$", 
+    ".*App%.java$",
     ".*Main%.java$"
   }
-  
+
   for _, pattern in ipairs(main_class_patterns) do
     local cmd = string.format('find . -name "%s" -type f', pattern:gsub("%.java$", ".java"))
     local handle = io.popen(cmd)
@@ -194,7 +194,7 @@ function M.find_main_class()
       end
     end
   end
-  
+
   return "com.example.Application" -- fallback
 end
 
@@ -208,25 +208,25 @@ function M.is_dart_project()
 end
 
 function M.find_flutter_main_file()
-  local main_files = {"lib/main.dart", "bin/main.dart", "web/main.dart"}
-  
+  local main_files = { "lib/main.dart", "bin/main.dart", "web/main.dart" }
+
   for _, file in ipairs(main_files) do
     if vim.loop.fs_stat(file) then
       return file
     end
   end
-  
+
   return "lib/main.dart" -- fallback
 end
 
 function M.get_flutter_devices()
   local devices = {}
   local handle = io.popen("flutter devices --machine 2>/dev/null")
-  
+
   if handle then
     local result = handle:read("*a")
     handle:close()
-    
+
     if result and result ~= "" then
       local success, parsed = pcall(vim.json.decode, result)
       if success and parsed then
@@ -242,7 +242,7 @@ function M.get_flutter_devices()
       end
     end
   end
-  
+
   -- Fallback se não conseguir obter dispositivos
   if #devices == 0 then
     table.insert(devices, {
@@ -253,25 +253,25 @@ function M.get_flutter_devices()
       emulator = false
     })
   end
-  
+
   return devices
 end
 
 function M.select_flutter_device()
   local devices = M.get_flutter_devices()
-  
+
   if #devices == 0 then
     vim.notify("Nenhum dispositivo Flutter encontrado!", vim.log.levels.ERROR)
     return nil
   end
-  
+
   local items = {}
   for i, device in ipairs(devices) do
     local icon = device.emulator and "📱" or "🔗"
     local status = device.category == "web" and "🌐" or device.category == "mobile" and "📱" or "💻"
     table.insert(items, string.format("%d. %s %s %s (%s)", i, icon, status, device.name, device.platform))
   end
-  
+
   vim.ui.select(items, {
     prompt = "Selecione o dispositivo Flutter:",
   }, function(choice, idx)
@@ -280,39 +280,39 @@ function M.select_flutter_device()
       vim.notify("Dispositivo selecionado: " .. devices[idx].name)
     end
   end)
-  
+
   return cache_vars.selected_flutter_device
 end
 
 function M.get_flutter_flavors()
-  local flavors = {"development", "staging", "production"}
+  local flavors = { "development", "staging", "production" }
   local env_vars = M.load_env_files()
-  
+
   -- Adicionar flavor do .env se existir
   if env_vars.FLUTTER_FLAVOR then
     table.insert(flavors, 1, env_vars.FLUTTER_FLAVOR)
   end
-  
+
   return flavors
 end
 
 function M.get_dart_entry_points()
   local entry_points = {}
-  
+
   -- Procurar por arquivos main.dart
   local main_files = {
     "lib/main.dart",
-    "bin/main.dart", 
+    "bin/main.dart",
     "web/main.dart",
     "test/main_test.dart"
   }
-  
+
   for _, file in ipairs(main_files) do
     if vim.loop.fs_stat(file) then
       table.insert(entry_points, file)
     end
   end
-  
+
   return entry_points
 end
 
@@ -322,7 +322,7 @@ function M.create_flutter_env_template()
 FLUTTER_FLAVOR=development
 FLUTTER_TARGET=lib/main.dart
 
-# Build Configuration  
+# Build Configuration
 FLUTTER_BUILD_MODE=debug
 FLUTTER_OBFUSCATE=false
 FLUTTER_SPLIT_DEBUG_INFO=false
@@ -335,7 +335,7 @@ FLUTTER_WEB_HOSTNAME=localhost
 ANDROID_DEVICE_ID=
 ANDROID_SIGNING_KEY=
 
-# iOS Configuration  
+# iOS Configuration
 IOS_DEVICE_ID=
 IOS_PROVISIONING_PROFILE=
 

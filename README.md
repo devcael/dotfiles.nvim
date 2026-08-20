@@ -8,7 +8,7 @@ Configuração completa de Neovim com suporte a múltiplas linguagens, debugging
 
 | Ferramenta | Versão | Obrigatório |
 |-----------|--------|-------------|
-| Neovim | `0.9+` | Sim |
+| Neovim | `0.11.4` | Sim |
 | Git | Qualquer | Sim |
 | ripgrep (`rg`) | Qualquer | Sim (Telescope live grep) |
 | Node.js + npm | LTS | Sim (JS/TS debugging e plugins) |

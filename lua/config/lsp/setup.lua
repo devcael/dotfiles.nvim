@@ -93,6 +93,18 @@ vim.lsp.config("gopls", {
   -- root_dir = util.root_pattern(),
 })
 
+local c_lsp = require("config.lsp.servers.c")
+
+vim.lsp.config("clangd", {
+  cmd = c_lsp.cmd,
+  capabilities = capabilities,
+  handlers = handlers,
+  on_attach = on_attach,
+  filetypes = c_lsp.filetypes,
+  root_markers = c_lsp.root_markers,
+  init_options = c_lsp.init_options,
+})
+
 local cssls = require("config.lsp.servers.cssls")
 
 vim.lsp.config("cssls", {
@@ -133,12 +145,14 @@ vim.lsp.enable("tailwindcss")
 vim.lsp.enable("html")
 vim.lsp.enable("cssls")
 vim.lsp.enable("gopls")
+vim.lsp.enable("clangd")
 
 require("mason-registry").refresh(function()
   local debug_adapters = {
     -- "node-debug2-adapter",
     -- "chrome-debug-adapter",
     -- "delve",
+    "codelldb",
   }
   for _, adapter in ipairs(debug_adapters) do
     local p = require("mason-registry").get_package(adapter)
