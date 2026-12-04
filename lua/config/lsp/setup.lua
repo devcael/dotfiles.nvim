@@ -105,6 +105,22 @@ vim.lsp.config("clangd", {
   init_options = c_lsp.init_options,
 })
 
+local csharp = require("config.lsp.servers.csharp")
+
+vim.lsp.config("roslyn_ls", {
+  cmd = csharp.cmd,
+  filetypes = csharp.filetypes,
+  root_dir = csharp.root_dir,
+  handlers = csharp.handlers,
+  commands = csharp.commands,
+  settings = csharp.settings,
+  capabilities = vim.tbl_deep_extend("force", capabilities, csharp.capabilities),
+  on_attach = function(client, bufnr)
+    on_attach(client, bufnr)
+    csharp.on_attach(client, bufnr)
+  end,
+})
+
 local cssls = require("config.lsp.servers.cssls")
 
 vim.lsp.config("cssls", {
@@ -146,6 +162,7 @@ vim.lsp.enable("html")
 vim.lsp.enable("cssls")
 vim.lsp.enable("gopls")
 vim.lsp.enable("clangd")
+vim.lsp.enable("roslyn_ls")
 
 require("mason-registry").refresh(function()
   local debug_adapters = {
@@ -153,6 +170,7 @@ require("mason-registry").refresh(function()
     -- "chrome-debug-adapter",
     -- "delve",
     "codelldb",
+    "netcoredbg",
   }
   for _, adapter in ipairs(debug_adapters) do
     local p = require("mason-registry").get_package(adapter)

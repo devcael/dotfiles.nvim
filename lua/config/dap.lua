@@ -84,6 +84,7 @@ function M.setup()
   require("config.dap.flutter-runner")
   require("config.dap.go")
   require("config.dap.c")
+  require("config.dap.csharp")
 
   vim.keymap.set("n", "<F5>", function() dap.continue() end, { silent = true })
   vim.keymap.set("n", "<F10>", function() dap.step_over() end, { silent = true })

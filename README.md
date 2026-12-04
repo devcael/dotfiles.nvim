@@ -261,7 +261,7 @@ flutter doctor
 |--------|--------|
 | `telescope.nvim` | Fuzzy finder |
 | `telescope-ui-select.nvim` | UI do telescope para `vim.ui.select` |
-| `neo-tree.nvim` | Árvore de arquivos |
+| `oil.nvim` | Explorador de arquivos (edita diretórios como buffer) |
 | `harpoon` (v2) | Navegação rápida entre arquivos |
 
 ### Ferramentas por Linguagem
